@@ -14,6 +14,11 @@ return new class extends Migration
         Schema::create('enquiries', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
+            $table->string('name', 255);
+            $table->string('email', 255);
+            $table->string('telephone', 20);
+            $table->enum('service', ['strategy', 'operations', 'people', 'finance']);
+            $table->text('message');
         });
     }
 

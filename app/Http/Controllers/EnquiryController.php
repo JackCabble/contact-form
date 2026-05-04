@@ -1,9 +1,8 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Http\Requests\EnquiryRequest;
 use App\Models\Enquiry;
-use Illuminate\Http\Request;
 
 class EnquiryController extends Controller
 {
@@ -18,8 +17,10 @@ class EnquiryController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(EnquiryRequest $request)
     {
-        //
+        Enquiry::create($request->validated());
+
+        return redirect('/contact')->with('success', 'Your enquiry has been submitted successfully!');
     }
 }
