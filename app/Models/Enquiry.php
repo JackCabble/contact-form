@@ -12,5 +12,6 @@ class Enquiry extends Model
         'telephone',
         'service',
         'message',
+        'status'
     ];
 }
